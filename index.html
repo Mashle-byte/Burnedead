@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Darshan</title>
+  <link rel="icon" href="yutaa.png">
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --white:#ffffff;
+      --muted:#bdbdbd;
+      --red:#e63946;
+      --glass: rgba(255,255,255,0.03);
+      --card: rgba(255,255,255,0.04);
+      --accent: #ff4d4f;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Inter, system-ui, Arial, sans-serif}
+    html,body{height:100%}
+    body{
+      background:var(--bg);
+      color:var(--white);
+      -webkit-font-smoothing:antialiased;
+      scroll-behavior:smooth;
+      overflow-x:hidden;
+    }
+
+    /* top nav */
+    header{
+      position:fixed;top:16px;right:28px;z-index:1000;
+      display:flex;gap:18px;align-items:center;
+      transform:translateZ(0);
+    }
+    nav a{
+      color:var(--muted);text-decoration:none;font-weight:600;margin-left:12px;
+      letter-spacing:0.6px;padding:8px 10px;border-radius:6px;
+    }
+    nav a:hover{color:var(--white);background:rgba(255,255,255,0.03)}
+
+    /* layout */
+    .hero{
+      min-height:100vh;display:flex;align-items:center;
+      padding:80px 6vw;gap:44px;position:relative;
+    }
+    .left-panel{
+      width:46%; display:flex;align-items:center;
+      justify-content:flex-start;
+      position:relative;
+    }
+    .oval{
+      width:320px;height:420px;border-radius:50% / 40%;
+      overflow:hidden;background:linear-gradient(180deg,#111 0%, #000 100%);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.8), inset 0 6px 12px rgba(255,255,255,0.02);
+      transform:translateZ(0);
+      position:relative;
+      transition:transform 0.3s ease;
+    }
+    .oval img{width:100%;height:100%;object-fit:cover;display:block;transform:translateZ(0);}
+
+    /* CRT letters overlay (moving letters) */
+    .crt-letters{
+      position:absolute;left:40px;top:32px;width:240px;pointer-events:none;
+      mix-blend-mode:screen;opacity:0.9;
+    }
+    .crt-letters span{
+      display:block;font-weight:800;font-size:28px;letter-spacing:2px;
+      color:rgba(255,255,255,0.85);transform:translateZ(0);
+      text-shadow:0 0 8px rgba(255,255,255,0.02);
+      will-change:transform;
+    }
+
+    /* right column */
+    .right-panel{flex:1;padding-left:24px;display:flex;flex-direction:column;gap:18px;}
+    .nav-top{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+    .intro{
+      margin-top:40px;
+    }
+    .greeting{color:var(--muted);font-weight:600;margin-bottom:6px;}
+    .big-title{font-size:36px;line-height:1.05;font-weight:800;color:var(--white);display:flex;gap:10px;align-items:center}
+    .name-dyn{color:var(--red);min-width:160px;display:inline-block;white-space:nowrap;overflow:hidden}
+    .iam{display:block;color:var(--muted);margin-top:10px;font-weight:700}
+    .roles{font-weight:800;color:var(--white);min-height:34px}
+    .typewriter{display:inline-block;border-right:2px solid rgba(255,255,255,0.12);padding-right:6px;margin-left:6px}
+    
+
+
+    /* social + hire me */
+    .socials{display:flex;gap:12px;margin-top:14px;align-items:center}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--card);text-decoration:none;color:var(--white);font-weight:600}
+    
+    .hire{
+      margin-left:14px;padding:10px 14px;border-radius:18px;background:linear-gradient(90deg,var(--red),#ff6161);font-weight:700;border:2px solid rgba(255,255,255,0.06);
+      cursor:pointer;box-shadow:0 6px 18px rgba(230,57,70,0.15);
+    }
+
+    /* sections */
+    section{padding:100px 6vw;min-height:70vh;}
+    .section-title{text-align:center;margin-bottom:22px}
+    .section-title h2{font-size:28px;color:var(--white);font-weight:800}
+    .section-title .decor{height:4px;width:120px;background:var(--red);margin:10px auto;border-radius:6px}
+
+    /* ABOUT */
+    .about-grid{display:grid;grid-template-columns:1fr 360px;gap:36px;align-items:center;max-width:1100px;margin:0 auto}
+    .journey h3{color:var(--muted);font-weight:700;margin-bottom:10px}
+    .journey p{color:var(--white);line-height:1.6}
+    .about-photo{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .about-photo .mini-oval{width:260px;height:320px;border-radius:22px;overflow:hidden;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    .about-photo img{width:100%;height:100%;object-fit:cover}
+    .domain-btn{background:var(--red);color:#fff;padding:10px 16px;border-radius:14px;font-weight:800;text-decoration:none}
+
+    /* SKILLS */
+    .skills-wrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 360px;gap:36px;align-items:center}
+    .skills-left h3{color:var(--muted);margin-bottom:10px}
+    .skill-list{display:flex;flex-direction:column;gap:14px}
+    .skill-item{background:var(--card);padding:14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+    .skill-item .meta{max-width:70%}
+    .skill-item .meta h4{color:var(--white);margin-bottom:6px}
+    .skill-item .meta p{color:var(--muted);font-size:14px}
+    .rating-circle{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.1));font-weight:800}
+
+    /* contact */
+    .contact-box{max-width:700px;margin:0 auto;text-align:center}
+    .contact-box p{color:var(--muted);margin-top:12px}
+    .contact-numbers{margin-top:18px;font-weight:800;color:var(--white);letter-spacing:1px}
+    footer{padding:40px 6vw;text-align:center;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{flex-direction:column;align-items:flex-start;padding:80px 5vw}
+      .left-panel,.right-panel{width:100%}
+      .oval{width:280px;height:360px}
+      .about-grid,.skills-wrap{grid-template-columns:1fr}
+      header{right:16px;left:16px;justify-content:flex-end}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav id="topNav">
+      <a href="#home">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO / HOME -->
+  <main id="home">
+    <section class="hero">
+      <div class="left-panel">
+        <div class="oval" id="oval">
+          <img src="gojo.jpg" alt="Gojo photo">
+        </div>
+
+        <!-- CRT letters overlay (decorative) -->
+        <div class="crt-letters" id="crt">
+          <span style="font-size:22px;opacity:0.9"></span>
+       
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="intro">
+          <div class="greeting">Hi there — welcome</div>
+          <div class="big-title">
+            <div>Hi, it's</div>
+            <div class="name-dyn" id="nameDyn">Darshan</div>
+          </div>
+
+          <div class="iam">I am a <span class="roles"><span class="typewriter" id="typewriter"></span></span></div>
+
+          <div class="socials">
+            <a href="https://www.instagram.com/__.x.darzhan.x.__?igsh=MTRhYnBld2k3eWJrYw==" target="_blank" title="Instagram">
+              <!-- Simple IG SVG -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M17.5 6.5h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Instagram
+            </a>
+
+            <div class="hire" id="hireBtn">Hire Me</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-title">
+        <h2>About Me</h2>
+        <div class="decor"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="Interlinked">
+          <h3>Interlinked</h3>
+          <p>
+            I was born on <strong>20 November 2008</strong> in <strong>Coimbatore</strong>. I’m 18 years old and currently studying in 11th grade.
+            Ever since childhood I’ve been fascinated by visuals and creative tech — sketching characters, learning simple HTML and CSS, and playing around with video editors. Over the years I’ve combined my love for drawing, gaming and writing to shape my personal style as a web designer. I enjoy continuous practice and learning new tricks to make experiences cleaner and more expressive. Outside design I’m an esports enthusiast and keep refining my craft every day to become a reliable creator who can design, edit, and enhance digital content.
+          </p>
+        </div>
+
+        <div class="about-photo">
+          <div class="mini-oval">
+            <img src="sukuna.jpg" alt="Gojo photo small">
+          </div>
+          <div style="text-align:center">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-title">
+        <h2>My Skills</h2>
+        <div class="decor"></div>
+      </div>
+
+      <div class="skills-wrap">
+        <div class="skills-left">
+          <h3>continuous practice develops — skills</h3>
+
+          <div class="skill-list">
+            <div class="skill-item">
+              <div class="meta">
+                <h4>Drawing</h4>
+                <p>I love creating character art and concept sketches. My work focuses on clean linework, expressive poses, and bold composition. Continuous practice keeps improving pace and technique.</p>
+              </div>
+              <div class="rating-circle">78%</div>
+            </div>
+
+            <div class="skill-item">
+              <div class="meta">
+                <h4>Esports / Gaming</h4>
+                <p>Competitive gameplay taught me strategy, quick decision-making, and how to stay calm under pressure — skills that carry into design and editing workflows.</p>
+              </div>
+              <div class="rating-circle">97%</div>
+            </div>
+
+            <div class="skill-item">
+              <div class="meta">
+                <h4>Writing (Cursive/Style)</h4>
+                <p>Hand lettering and cursive practice give my visual text a personal touch — combining typography with hand-made aesthetics.</p>
+              </div>
+              <div class="rating-circle">62%</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="text-align:center;color:var(--muted);margin-bottom:14px">
+            <h4 style="color:var(--white)">Skill Highlights</h4>
+            <p style="max-width:320px;margin:0 auto;color:var(--muted)">Focus on growth: practice, feedback and iteration help me level-up from drafts to polished output.</p>
+          </div>
+
+          <!-- decorative or chart area (simple circles) -->
+          <div style="display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:18px">
+            <div style="width:220px;height:220px;border-radius:50%;display:grid;place-items:center;border:10px solid rgba(255,255,255,0.03)">
+              <div style="text-align:center">
+                <div style="font-size:36px;font-weight:900;color:var(--red)">88%</div>
+                <div style="color:var(--muted)">Overall Skill Index</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <div class="decor"></div>
+      </div>
+
+      <div class="contact-box">
+        <p style="color:var(--muted)">If you'd like to reach out for work or collaboration — drop a message or call.</p>
+        <div class="contact-numbers">8754085288 | 9655512865</div>
+        <p style="margin-top:18px;color:var(--muted)">Thanks for visiting our site.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Darshan — All rights reserved
+  </footer>
+
+  <script>
+    // fill year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Name swap: show Alex first then Darshan
+    const nameEl = document.getElementById('nameDyn');
+    setTimeout(()=> {
+      // fade-out then change
+      nameEl.style.transition = 'opacity .45s';
+      nameEl.style.opacity = '0';
+      setTimeout(()=> {
+        nameEl.textContent = 'Darshan';
+        nameEl.style.opacity = '1';
+      },500);
+    }, 1800);
+
+    // Typewriter for roles
+    const roles = ['Web Designer', 'Editor', 'Enhancer'];
+    const tw = document.getElementById('typewriter');
+    let ri = 0, ci = 0, deleting = false;
+
+    function typeTick(){
+      const txt = roles[ri];
+      if(!deleting){
+        ci++;
+        tw.textContent = txt.slice(0,ci);
+        if(ci === txt.length){
+          deleting=true;
+          setTimeout(typeTick, 1100);
+          return;
+        }
+      } else {
+        ci--;
+        tw.textContent = txt.slice(0,ci);
+        if(ci === 0){
+          deleting=false;
+          ri = (ri+1)%roles.length;
+        }
+      }
+      setTimeout(typeTick, deleting?60:120);
+    }
+    setTimeout(typeTick, 800);
+
+    // Parallax-like subtle movement for oval and letters on scroll
+    const oval = document.getElementById('oval');
+    const crt = document.getElementById('crt');
+    window.addEventListener('scroll', ()=>{
+      const sc = window.scrollY;
+      // move oval slightly up/down
+      oval.style.transform = `translateY(${sc * 0.08}px) rotate(${sc * 0.002}deg)`;
+      crt.style.transform = `translateY(${sc * 0.12}px) translateX(${sc * -0.03}px)`;
+    });
+
+    // Hire button scroll to contact
+    document.getElementById('hireBtn').addEventListener('click', ()=> {
+      document.querySelector('#contact').scrollIntoView({behavior:'smooth'});
+    });
+
+    // small entrance animations
+    window.addEventListener('load', ()=>{
+      document.querySelector('.oval').style.transform += ' translateZ(0)';
+    });
+
+    // If the image is missing, show fallback
+    document.querySelectorAll('img').forEach(img=>{
+      img.addEventListener('error', ()=>{
+        img.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="100%" height="100%" fill="%230b0b0b"/><text x="50%" y="50%" fill="%23ffffff" font-size="20" font-family="Arial" text-anchor="middle">gojo.jpg not found</text></svg>';
+      });
+    });
+
+    // optional: small tilt on mouse move for oval on desktop
+    document.addEventListener('mousemove', (e)=>{
+      const w = window.innerWidth, h = window.innerHeight;
+      const nx = (e.clientX - w/2)/(w/2);
+      const ny = (e.clientY - h/2)/(h/2);
+      if(window.innerWidth > 900){
+        oval.style.transform = `translateY(${window.scrollY * 0.08 + ny*12}px) rotate(${nx*4}deg)`;
+        crt.style.transform = `translateY(${window.scrollY * 0.12 + ny*6}px) translateX(${nx * -8}px)`;
+      }
+    });
+  </script>
+</body>
+</html>
